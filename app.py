@@ -29,10 +29,22 @@ def init_db():
         CREATE TABLE IF NOT EXISTS comments (id INTEGER PRIMARY KEY, student_id INTEGER NOT NULL, session_name TEXT NOT NULL, term TEXT NOT NULL, class_teacher TEXT DEFAULT '', principal TEXT DEFAULT '', FOREIGN KEY(student_id) REFERENCES students(id), UNIQUE(student_id, session_name, term));
         ''')
         username = os.environ.get('ADMIN_USERNAME', 'admin')
-        password = os.environ.get('ADMIN_PASSWORD', 'ChangeMe123!')
-        row = con.execute('SELECT id FROM admins WHERE username=?', (username,)).fetchone()
-        if not row:
-            con.execute('INSERT INTO admins(username,password_hash) VALUES(?,?)', (username, generate_password_hash(password)))
+password = os.environ.get('ADMIN_PASSWORD', 'ChangeMe123!')
+
+row = con.execute(
+    'SELECT id FROM admins WHERE username=?', (username,)
+).fetchone()
+
+if not row:
+    con.execute(
+        'INSERT INTO admins(username,password_hash) VALUES(?,?)',
+        (username, generate_password_hash(password))
+    )
+else:
+    con.execute(
+        'UPDATE admins SET password_hash=? WHERE username=?',
+        (generate_password_hash(password), username)
+    )
 
 
 def csrf_token():
