@@ -30,7 +30,7 @@ def init_db():
         ''')
         username = os.environ.get('ADMIN_USERNAME', 'admin')
 password = os.environ.get('ADMIN_PASSWORD', 'ChangeMe123!')
-
+con = db()
 row = con.execute(
     'SELECT id FROM admins WHERE username=?', (username,)
 ).fetchone()
