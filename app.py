@@ -24,27 +24,28 @@ def init_db():
     with db() as con:
         con.executescript('''
         CREATE TABLE IF NOT EXISTS admins (id INTEGER PRIMARY KEY, username TEXT UNIQUE NOT NULL, password_hash TEXT NOT NULL);
-        CREATE TABLE IF NOT EXISTS students (id INTEGER PRIMARY KEY, admission_no TEXT UNIQUE NOT NULL, full_name TEXT NOT NULL, section TEXT NOT NULL, class_name TEXT NOT NULL, pin_hash TEXT NOT NULL);
-        CREATE TABLE IF NOT EXISTS results (id INTEGER PRIMARY KEY, student_id INTEGER NOT NULL, session_name TEXT NOT NULL, term TEXT NOT NULL, subject TEXT NOT NULL, ca REAL NOT NULL DEFAULT 0, exam REAL NOT NULL DEFAULT 0, teacher_remark TEXT DEFAULT '', FOREIGN KEY(student_id) REFERENCES students(id), UNIQUE(student_id, session_name, term, subject));
-        CREATE TABLE IF NOT EXISTS comments (id INTEGER PRIMARY KEY, student_id INTEGER NOT NULL, session_name TEXT NOT NULL, term TEXT NOT NULL, class_teacher TEXT DEFAULT '', principal TEXT DEFAULT '', FOREIGN KEY(student_id) REFERENCES students(id), UNIQUE(student_id, session_name, term));
+        CREATE TABLE IF NOT EXISTS students (id INTEGER PRIMARY KEY, admission_no TEXT UNIQUE NOT NULL, full_name TEXT NOT NULL);
+        CREATE TABLE IF NOT EXISTS results (id INTEGER PRIMARY KEY, student_id INTEGER NOT NULL, session_name TEXT NOT NULL, term TEXT NOT NULL);
+        CREATE TABLE IF NOT EXISTS comments (id INTEGER PRIMARY KEY, student_id INTEGER NOT NULL, session_name TEXT NOT NULL);
         ''')
-        username = os.environ.get('ADMIN_USERNAME', 'admin')
-password = os.environ.get('ADMIN_PASSWORD', 'ChangeMe123!')
-con = db()
-row = con.execute(
-    'SELECT id FROM admins WHERE username=?', (username,)
-).fetchone()
 
-if not row:
-    con.execute(
-        'INSERT INTO admins(username,password_hash) VALUES(?,?)',
-        (username, generate_password_hash(password))
-    )
-else:
-    con.execute(
-        'UPDATE admins SET password_hash=? WHERE username=?',
-        (generate_password_hash(password), username)
-    )
+        username = os.environ.get('ADMIN_USERNAME', 'admin')
+        password = os.environ.get('ADMIN_PASSWORD')
+
+        row = con.execute(
+            'SELECT id FROM admins WHERE username=?', (username,)
+        ).fetchone()
+
+        if not row:
+            con.execute(
+                'INSERT INTO admins(username,password_hash) VALUES(?,?)',
+                (username, generate_password_hash(password))
+            )
+        else:
+            con.execute(
+                'UPDATE admins SET password_hash=? WHERE username=?',
+                (generate_password_hash(password), username)
+            )
 
 
 def csrf_token():
