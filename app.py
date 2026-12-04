@@ -35,6 +35,8 @@ def init_db():
 
         if "section" not in columns:
             con.execute("ALTER TABLE students ADD COLUMN section TEXT")
+        if "class_name" not in columns:
+            con.execute("ALTER TABLE students ADD COLUMN class_name TEXT")
             
 
         username = os.environ.get('ADMIN_USERNAME', 'admin')
