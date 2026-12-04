@@ -27,7 +27,15 @@ def init_db():
         CREATE TABLE IF NOT EXISTS students (id INTEGER PRIMARY KEY, admission_no TEXT UNIQUE NOT NULL, full_name TEXT NOT NULL);
         CREATE TABLE IF NOT EXISTS results (id INTEGER PRIMARY KEY, student_id INTEGER NOT NULL, session_name TEXT NOT NULL, term TEXT NOT NULL);
         CREATE TABLE IF NOT EXISTS comments (id INTEGER PRIMARY KEY, student_id INTEGER NOT NULL, session_name TEXT NOT NULL);
-        ''')
+        '''
+        columns = {
+            row["name"]
+            for row in con.execute("PRAGMA table_info(students)").fetchall()
+        }
+
+        if "section" not in columns:
+            con.execute("ALTER TABLE students ADD COLUMN section TEXT")
+            
 
         username = os.environ.get('ADMIN_USERNAME', 'admin')
         password = os.environ.get('ADMIN_PASSWORD')
