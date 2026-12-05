@@ -31,7 +31,11 @@ def init_db():
         columns = {
             row["name"]
             for row in con.execute("PRAGMA table_info(students)").fetchall()
-        }
+        }       
+        if "pin_hash" not in columns:
+            con.execute(
+                "ALTER TABLE students ADD COLUMN pin_hash TEXT"
+            )
 
         if "section" not in columns:
             con.execute("ALTER TABLE students ADD COLUMN section TEXT")
