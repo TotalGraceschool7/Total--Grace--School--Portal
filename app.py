@@ -284,7 +284,23 @@ def add_student():
         flash("That admission number already exists.", "error")
 
     return redirect(url_for("admin_dashboard"))
+@app.route("/admin/student/<int:student_id>/edit", methods=["POST"])
+@admin_required
+def edit_student(student_id):
+    name = request.form.get("full_name", "").strip()
 
+    if not name:
+        flash("Student name cannot be empty.", "error")
+        return redirect(url_for("admin_dashboard"))
+
+    with db() as con:
+        con.execute(
+            "UPDATE students SET full_name=%s WHERE id=%s",
+            (name, student_id)
+        )
+
+    flash("Student name updated successfully.", "success")
+    return redirect(url_for("admin_dashboard"))
 
 @app.route("/admin/result", methods=["POST"])
 @admin_required
