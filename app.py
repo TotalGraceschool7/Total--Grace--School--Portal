@@ -31,6 +31,85 @@ SECTIONS = ["Primary", "Secondary"]
 SCORE_LIMITS = {"Primary": (40, 60), "Secondary": (30, 70)}
 TERMS = ["First Term", "Second Term", "Third Term"]
 
+SUBJECTS = {
+    "Primary": [
+        "Mathematics",
+        "English Language",
+        "Civic Education",
+        "Social Studies",
+        "Science",
+        "Home Economics",
+        "Agricultural Science",
+        "Quantitative Reasoning",
+        "Verbal Reasoning",
+        "PHE",
+        "Basic Science",
+        "Basic Technology",
+        "CCA",
+        "History",
+        "ICT",
+        "Yoruba",
+        "CRK",
+        "Security Education"
+    ],
+
+    "JSS": [
+        "Mathematics",
+        "English Language",
+        "Basic Science",
+        "Basic Technology",
+        "Social Studies",
+        "Civic Education",
+        "Business Studies",
+        "Home Economics",
+        "Agricultural Science",
+        "Computer Studies (ICT)",
+        "Physical and Health Education (PHE)",
+        "Cultural and Creative Arts (CCA)",
+        "History",
+        "Yoruba",
+        "Christian Religious Studies (CRS)",
+        "Security Education",
+        "French",
+        "Religious Studies"
+    ],
+
+    "SSS": [
+        "Mathematics",
+        "English Language",
+        "Biology",
+        "Chemistry",
+        "Physics",
+        "Agricultural Science",
+        "Economics",
+        "Geography",
+        "Government",
+        "Civic Education",
+        "Literature in English",
+        "CRS",
+        "IRS",
+        "Computer Studies",
+        "Business Studies",
+        "Financial Accounting",
+        "Commerce",
+        "Yoruba",
+        "Home Economics",
+        "Further Mathematics"
+    ]
+}
+
+
+def get_subject_group(class_name):
+    name = class_name.strip().upper().replace(" ", "")
+
+    if name.startswith("PRIMARY"):
+        return "Primary"
+    elif name.startswith("JSS"):
+        return "JSS"
+    elif name.startswith("SSS"):
+        return "SSS"
+
+    return None
 
 def db():
     """Open a Neon PostgreSQL connection with dictionary-style rows."""
@@ -254,7 +333,7 @@ def admin_dashboard():
 
     return render_template(
         "admin.html", students=students,
-        result_count=result_count, sections=SECTIONS
+        result_count=result_count, sections=SECTIONS, subjects=SUBJECTS
     )
 
 
